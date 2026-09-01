@@ -1,4 +1,5 @@
 from pydantic import BaseModel, EmailStr
+from datetime import datetime
 
 
 class SignupRequest(BaseModel):
@@ -27,3 +28,30 @@ class ResetPasswordRequest(BaseModel):
 
     token: str
     new_password: str
+
+
+class TaskCreateRequest(BaseModel):
+
+    title: str
+    description: str
+    assigned_user_id: int
+    due_date: datetime
+    priority: str = "Medium"
+
+
+class TaskUpdateRequest(BaseModel):
+
+    title: str
+    description: str
+    assigned_user_id: int
+    due_date: datetime
+    priority: str
+    status: str
+    progress: int
+
+
+class CommentCreateRequest(BaseModel):
+
+    task_id: int
+    user_id: int
+    comment: str
